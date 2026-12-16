@@ -1,10 +1,21 @@
 #!/usr/bin/env python3
-
-import sys
 import re
+import sys
 
-if len(sys.argv) < 3:
+if len(sys.argv) != 3:
+    print("none")
+    sys.exit(0)
+
+keyword = sys.argv[1]
+text = sys.argv[2]
+
+if not keyword:
+    print("none")
+    sys.exit(0)
+
+matches = re.findall(re.escape(keyword), text)
+
+if not matches:
     print("none")
 else:
-    words = re.findall(r'\b[tT]\w*', sys.argv[2])
-    print(len(words))
+    print(len(matches))
